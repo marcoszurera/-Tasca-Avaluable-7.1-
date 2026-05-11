@@ -1,0 +1,4 @@
+for $r in doc("facturacio.xml")//rebut
+let $total_articles := sum($r//quantitat)
+where $total_articles = 2 or $total_articles = 50
+return data($r/@numero)
